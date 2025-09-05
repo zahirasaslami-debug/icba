@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section B: Household Characteristics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Bstyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-users"></i> Section B: Household Characteristics</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionB-form">
+            <div class="form-group">
+                <label for="farmName">Farm Name (if any)</label>
+                <input type="text" id="farmName">
+            </div>
+
+            <div class="form-group">
+                <label for="farmerName">Name of the Farmer*</label>
+                <input type="text" id="farmerName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="relationship">Relationship to Household Head*</label>
+                <select id="relationship" required>
+                    <option value="">-- Select --</option>
+                    <option value="self">Self</option>
+                    <option value="spouse">Spouse</option>
+                    <option value="child">Child</option>
+                    <option value="relative">Relative</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age of Farmer (years)*</label>
+                <input type="number" id="age" min="18" max="120" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender of Farmer*</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Marital Status*</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="maritalStatus" value="married" required> Married</label>
+                    <label><input type="radio" name="maritalStatus" value="single"> Single</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Household Head Gender*</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="hhGender" value="male" required> Male</label>
+                    <label><input type="radio" name="hhGender" value="female"> Female</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="hhEducation">Education of HH Head (years)</label>
+                <input type="number" id="hhEducation" min="0" max="30">
+            </div>
+
+            <div class="form-group">
+                <label for="farmerEducation">Education of the Farmer (years)</label>
+                <input type="number" id="farmerEducation" min="0" max="30">
+            </div>
+
+            <div class="form-group">
+                <label for="familySize">Family Size*</label>
+                <input type="number" id="familySize" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="incomeEarners">Number of Income Earners*</label>
+                <input type="number" id="incomeEarners" min="0" required>
+                <div id="incomeEarnersHint" class="field-hint">
+                    Note: Number of income earners should not exceed family size
+                </div>
+            </div>
+                
+            <div class="form-group">
+                <label for="mainOccupation">Main Occupation of HH Head*</label>
+                <select id="mainOccupation" required>
+                    <option value="">-- Select --</option>
+                    <option value="self_employed">Self Employed</option>
+                    <option value="farming">Farming</option>
+                    <option value="public_sector">Public Sector</option>
+                    <option value="private_sector">Private Sector</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="farmIncomeShare">Share of Farm Income in Total Household Income (%)*</label>
+                <input type="number" id="farmIncomeShare" min="0" max="100" required>
+            </div>
+        
+            <div class="form-actions">
+                <button type="button" id="returnButton" class="return-button">
+                    <i class="fas fa-arrow-left"></i> Return to Section <span id="previousSection">A</span>
+                </button>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Continue
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Bscript.js"></script>
+</body>
+</html>

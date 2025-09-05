@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section D: Irrigation and Water Use Efficiency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Dstyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-tint"></i> Section D: Irrigation and Water Use Efficiency</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionD-form">
+            <div class="form-group">
+                <h3>1. Please provide information on irrigation methods used and water sources</h3>
+            </div>
+
+            <!-- Surface Irrigation -->
+            <div class="irrigation-method-group">
+                <h4><i class="fas fa-water"></i> Surface Irrigation</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="surface_area">Area </label>
+                        <input type="number" id="surface_area" name="surface_area" min="0" step="0.01">
+                    </div>
+                    <div class="form-col">
+                        <label for="surface_crop">Crop</label>
+                        <input type="text" id="surface_crop" name="surface_crop">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Water Source</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="surface_water_source" value="groundwater"> Groundwater</label>
+                        <label><input type="checkbox" name="surface_water_source" value="desalinated"> Desalinated water</label>
+                        <label><input type="checkbox" name="surface_water_source" value="treated_sewage"> Treated sewage water</label>
+                        <label><input type="checkbox" name="surface_water_source" value="municipality"> Municipality water</label>
+                        <label><input type="checkbox" name="surface_water_source" value="other"> Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="surface_quality">Quality of Water Used</label>
+                    <select id="surface_quality" name="surface_quality">
+                        <option value="">-- Select --</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Drip Irrigation -->
+            <div class="irrigation-method-group">
+                <h4><i class="fas fa-tint"></i> Drip Irrigation</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="drip_area">Area </label>
+                        <input type="number" id="drip_area" name="drip_area" min="0" step="0.01">
+                    </div>
+                    <div class="form-col">
+                        <label for="drip_crop">Crop</label>
+                        <input type="text" id="drip_crop" name="drip_crop">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Water Source</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="drip_water_source" value="groundwater"> Groundwater</label>
+                        <label><input type="checkbox" name="drip_water_source" value="desalinated"> Desalinated water</label>
+                        <label><input type="checkbox" name="drip_water_source" value="treated_sewage"> Treated sewage water</label>
+                        <label><input type="checkbox" name="drip_water_source" value="municipality"> Municipality water</label>
+                        <label><input type="checkbox" name="drip_water_source" value="other"> Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="drip_quality">Quality of Water Used</label>
+                    <select id="drip_quality" name="drip_quality">
+                        <option value="">-- Select --</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sprinkler -->
+            <div class="irrigation-method-group">
+                <h4><i class="fas fa-shower"></i> Sprinkler</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="sprinkler_area">Area </label>
+                        <input type="number" id="sprinkler_area" name="sprinkler_area" min="0" step="0.01">
+                    </div>
+                    <div class="form-col">
+                        <label for="sprinkler_crop">Crop</label>
+                        <input type="text" id="sprinkler_crop" name="sprinkler_crop">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Water Source</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="sprinkler_water_source" value="groundwater"> Groundwater</label>
+                        <label><input type="checkbox" name="sprinkler_water_source" value="desalinated"> Desalinated water</label>
+                        <label><input type="checkbox" name="sprinkler_water_source" value="treated_sewage"> Treated sewage water</label>
+                        <label><input type="checkbox" name="sprinkler_water_source" value="municipality"> Municipality water</label>
+                        <label><input type="checkbox" name="sprinkler_water_source" value="other"> Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sprinkler_quality">Quality of Water Used</label>
+                    <select id="sprinkler_quality" name="sprinkler_quality">
+                        <option value="">-- Select --</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Center Pivot -->
+            <div class="irrigation-method-group">
+                <h4><i class="fas fa-sync-alt"></i> Center Pivot</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="pivot_area">Area </label>
+                        <input type="number" id="pivot_area" name="pivot_area" min="0" step="0.01">
+                    </div>
+                    <div class="form-col">
+                        <label for="pivot_crop">Crop</label>
+                        <input type="text" id="pivot_crop" name="pivot_crop">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Water Source</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="pivot_water_source" value="groundwater"> Groundwater</label>
+                        <label><input type="checkbox" name="pivot_water_source" value="desalinated"> Desalinated water</label>
+                        <label><input type="checkbox" name="pivot_water_source" value="treated_sewage"> Treated sewage water</label>
+                        <label><input type="checkbox" name="pivot_water_source" value="municipality"> Municipality water</label>
+                        <label><input type="checkbox" name="pivot_water_source" value="other"> Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pivot_quality">Quality of Water Used</label>
+                    <select id="pivot_quality" name="pivot_quality">
+                        <option value="">-- Select --</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sub Surface Irrigation -->
+            <div class="irrigation-method-group">
+                <h4><i class="fas fa-digging"></i> Sub Surface Irrigation</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="subsurface_area">Area </label>
+                        <input type="number" id="subsurface_area" name="subsurface_area" min="0" step="0.01">
+                    </div>
+                    <div class="form-col">
+                        <label for="subsurface_crop">Crop</label>
+                        <input type="text" id="subsurface_crop" name="subsurface_crop">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Water Source</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="subsurface_water_source" value="groundwater"> Groundwater</label>
+                        <label><input type="checkbox" name="subsurface_water_source" value="desalinated"> Desalinated water</label>
+                        <label><input type="checkbox" name="subsurface_water_source" value="treated_sewage"> Treated sewage water</label>
+                        <label><input type="checkbox" name="subsurface_water_source" value="municipality"> Municipality water</label>
+                        <label><input type="checkbox" name="subsurface_water_source" value="other"> Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subsurface_quality">Quality of Water Used</label>
+                    <select id="subsurface_quality" name="subsurface_quality">
+                        <option value="">-- Select --</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+            </div>
+            
+
+            <div class="form-actions">
+                <button type="button" id="returnButton" class="return-button">
+                    <i class="fas fa-arrow-left"></i> Return to Section <span id="previousSection">C</span>
+                </button>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Continue
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Dscript.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Section F: Environment, Biodiversity and Ecosystem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Fstyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-leaf"></i> Section F:  Environment, Biodiversity and Ecosystem</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionF-form">
+            <div class="form-group">
+                <label>1. Are any native plants grown naturally in the farm?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="nativePlants" value="yes"> Yes</label>
+                    <label><input type="radio" name="nativePlants" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="nativePlantsYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="nativePlantsSpecify">2. If yes, please specify</label>
+                    <textarea id="nativePlantsSpecify" name="nativePlantsSpecify" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="roDischargeMethod">3. If you have used RO, how do you discharge the rejected water?</label>
+                <textarea id="roDischargeMethod" name="roDischargeMethod" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>4. Where do you discharge the rejected water?</label>
+                <div class="checkbox-grid">
+                    <label><input type="checkbox" name="dischargeLocation" value="other_areas"> Throw in other areas</label>
+                    <label><input type="checkbox" name="dischargeLocation" value="legume_farms"> Use in legume farms</label>
+                    <label><input type="checkbox" name="dischargeLocation" value="halophytes"> Use in farms with halophytes</label>
+                    <label><input type="checkbox" name="dischargeLocation" value="aquaculture"> In aquaculture</label>
+                    <label><input type="checkbox" name="dischargeLocation" value="other"> Others (specify)</label>
+                </div>
+                <input type="text" id="dischargeLocationOther" name="dischargeLocationOther" placeholder="Specify other discharge location">
+            </div>
+
+            <div class="form-group">
+                <label>5. Do you think that the current practice of discharge of rejected water is appropriate?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="dischargeAppropriate" value="yes"> Yes</label>
+                    <label><input type="radio" name="dischargeAppropriate" value="no"> No</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>6. Does any agricultural practice affect the habitats?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="practicesAffectHabitats" value="yes"> Yes</label>
+                    <label><input type="radio" name="practicesAffectHabitats" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="practicesAffectHabitatsYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="practicesAffectHabitatsSpecify">7. If yes, please specify</label>
+                    <textarea id="practicesAffectHabitatsSpecify" name="practicesAffectHabitatsSpecify" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>8. Is the soil salinity increasing on the farm?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="soilSalinityIncreasing" value="yes"> Yes</label>
+                    <label><input type="radio" name="soilSalinityIncreasing" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="soilSalinityIncreasingYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="salinityNoticedWhen">9. If yes, when did you notice increased soil salinity?</label>
+                    <input type="text" id="salinityNoticedWhen" name="salinityNoticedWhen">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="soilSalinityLevel">10. What is the soil salinity level in your farm?</label>
+                <input type="text" id="soilSalinityLevel" name="soilSalinityLevel">
+            </div>
+
+            <div class="form-group">
+                <label>11. Is there a decline in the water level at the wells over the last 5 years?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="waterLevelDecline" value="yes"> Yes</label>
+                    <label><input type="radio" name="waterLevelDecline" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="waterLevelDeclineYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="waterLevelDeclineAmount">12. If yes, how many? (in meters)</label>
+                    <input type="number" id="waterLevelDeclineAmount" name="waterLevelDeclineAmount" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="waterFlow">13. How much is the flow of water?</label>
+                <input type="text" id="waterFlow" name="waterFlow">
+            </div>
+
+            <div class="form-group">
+                <label>14. Is the salinity of groundwater increasing?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="groundwaterSalinityIncreasing" value="yes"> Yes</label>
+                    <label><input type="radio" name="groundwaterSalinityIncreasing" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="groundwaterSalinityIncreasingYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="currentGroundwaterSalinity">If yes, what is the current salinity of groundwater?</label>
+                    <input type="text" id="currentGroundwaterSalinity" name="currentGroundwaterSalinity">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="returnButton" class="return-button">
+                    <i class="fas fa-arrow-left"></i> Return to Section E
+                </button>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Continue
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Fscript.js"></script>
+</body>
+</html>

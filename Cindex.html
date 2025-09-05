@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section C: Farm Characteristics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Cstyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-tractor"></i> Section C: Farm Characteristics</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionC-form">
+            <!-- Part 1: Farm Characteristics -->
+            <div class="form-group">
+                <h3>1. Farm Basic Information</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Area Unit*</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="areaUnit" value="hectares" checked required> Hectares</label>
+                            <label><input type="radio" name="areaUnit" value="donums"> Donums</label>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <label for="totalArea">Total area of farmland*</label>
+                        <input type="number" id="totalArea" step="0.01" required>
+                        <small id="areaConversionHint" class="hint-text"></small>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="cultivationShare">Share under cultivation (%)*</label>
+                        <input type="number" id="cultivationShare" min="0" max="100" required>
+                    </div>
+                    <div class="form-col">
+                        <label>Type of farm*</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="farmType" value="one_block" required> One block</label>
+                            <label><input type="radio" name="farmType" value="combined_blocks"> Combined blocks</label>
+                            <label><input type="radio" name="farmType" value="scattered_blocks"> Scattered blocks</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2: Crop Production (Dynamic) -->
+            <div class="form-group">
+                <h3>2. Crops Production Information</h3>
+                <div id="crop-production-container">
+                    <!-- First crop will be added by default -->
+                    <div class="crop-production-item" data-crop-id="1">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label>Crop Type*</label>
+                                <select class="crop-type" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="dates">Dates</option>
+                                    <option value="field_crops">Field Crops</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="forages">Forages</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-col">
+                                <label>Varieties*</label>
+                                <input type="text" class="varieties" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label>Production System*</label>
+                                <select class="production-system" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="1">Open Field</option>
+                                    <option value="2">Greenhouse</option>
+                                    <option value="3">Mixed</option>
+                                </select>
+                            </div>
+                            <div class="form-col">
+                                <label>Area Cultivated*</label>
+                                <input type="number" step="0.01" class="area-cultivated" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label>Total Production (kg)*</label>
+                                <input type="number" step="0.01" class="total-production" required>
+                            </div>
+                            <div class="form-col">
+                                <label>Cropping Calendar*</label>
+                                <select class="cropping-calendar" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="1">Oct-Dec</option>
+                                    <option value="2">Jan-Mar</option>
+                                    <option value="3">Apr-Jun</option>
+                                    <option value="4">Jul-Sep</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label>Farm Gate Price (AED/kg)*</label>
+                                <input type="number" step="0.01" class="farm-gate-price" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-crop-btn" class="add-crop-button">
+                    <i class="fas fa-plus"></i> Add Another Crop (Max 4)
+                </button>
+            </div>
+
+            <!-- Part 3: Farm Inputs -->
+            <div class="form-group">
+                <h3>3. Farm Inputs Information</h3>
+                <div id="farm-inputs-container">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Part 4: Production Sold -->
+            <div class="form-group">
+                <h3>4. Share of Production Sold in Market (%)*</h3>
+                <input type="number" id="production-sold" min="0" max="100" required>
+            </div>
+        
+            <div class="form-actions">
+                <button type="button" id="returnButton" class="return-button">
+                    <i class="fas fa-arrow-left"></i> Return to Section B
+                </button>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Continue
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Cscript.js"></script>
+</body>
+</html>

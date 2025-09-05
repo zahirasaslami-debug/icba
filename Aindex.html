@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section A: General Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Astyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-info-circle"></i> Section A: General Information</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionA-form">
+            <div class="form-group">
+                <label for="enumerator">Enumerator Name*</label>
+                <input type="text" id="enumerator" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="interviewDate">Date of Interview*</label>
+                <input type="date" id="interviewDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="emirate">Emirate*</label>
+                <select id="emirate" required>
+                    <option value="">-- Select Emirate --</option>
+                    <option value="abu_dhabi">Abu Dhabi</option>
+                    <option value="dubai">Dubai</option>
+                    <option value="sharjah">Sharjah</option>
+                    <option value="ajman">Ajman</option>
+                    <option value="umm_al_quwain">Umm Al Quwain</option>
+                    <option value="ras_al_khaimah">Ras Al Khaimah</option>
+                    <option value="fujairah">Fujairah</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="region">Region*</label>
+                <select id="region" required>
+                    <option value="">-- Select Region --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City/Town/Settlement*</label>
+                <input type="text" id="city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="farmName">Farm Name*</label>
+                <input type="text" id="farmName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="farmCode">Farm Number/Code*</label>
+                <input type="text" id="farmCode" required>
+            </div>
+
+            <div class="form-group">
+                <label>Coordinates*</label>
+                <button type="button" id="getGPS" class="gps-button">
+                    <i class="fas fa-map-marker-alt"></i> Get GPS Location
+                </button>
+                <p id="gps-status">Location not yet fetched</p>
+                <input type="text" id="coordinates" readonly required>
+                <input type="hidden" id="coordEast">
+                <input type="hidden" id="coordNorth">
+            </div>
+
+            <div class="form-group">
+                <label for="farmType">Type of Farm*</label>
+                <select id="farmType" required onchange="toggleManagerField()">
+                    <option value="">-- Select --</option>
+                    <option value="family">Family Farm</option>
+                    <option value="commercial">Commercial Farm</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="managerField" style="display:none;">
+                <label for="managerType">Manager (if commercial)*</label>
+                <select id="managerType">
+                    <option value="">-- Select --</option>
+                    <option value="family">Family Member</option>
+                    <option value="hired">Hired Manager</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Continue
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Ascript.js"></script>
+    <script>
+        // Set enumerator name from session storage
+        document.addEventListener('DOMContentLoaded', () => {
+            const enumerator = sessionStorage.getItem('enumerator');
+            if (!enumerator) {
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('enumerator').value = enumerator;
+            }
+            
+            // Set current date as default
+            document.getElementById('interviewDate').valueAsDate = new Date();
+        });
+
+        function toggleManagerField() {
+            const farmType = document.getElementById('farmType').value;
+            const managerField = document.getElementById('managerField');
+            const managerSelect = document.getElementById('managerType');
+            
+            managerField.style.display = farmType === 'commercial' ? 'block' : 'none';
+            managerSelect.required = farmType === 'commercial';
+        }
+    </script>
+</body>
+</html>

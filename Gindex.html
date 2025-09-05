@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section G: Awareness About Sustainability Goals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Gstyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-seedling"></i> Section G: Awareness About Sustainability Goals</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionG-form">
+            <div class="form-group">
+                <label>1. Do you believe that appropriate use of water in agriculture sector is crucial for the development of the UAE?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="waterCrucial" value="yes"> Yes</label>
+                    <label><input type="radio" name="waterCrucial" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="waterCrucialYes" class="conditional-section">
+                <div class="form-group">
+                    <label>2. If yes, please state the reasons:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="waterCrucialReasons" value="largest_user"> Agriculture is the largest user of water</label>
+                        <label><input type="checkbox" name="waterCrucialReasons" value="limited_resources"> UAE has limited freshwater resources</label>
+                        <label><input type="checkbox" name="waterCrucialReasons" value="water_costly"> Water is costly now</label>
+                        <label><input type="checkbox" name="waterCrucialReasons" value="other"> Others (specify)</label>
+                    </div>
+                    <input type="text" id="waterCrucialReasonsOther" name="waterCrucialReasonsOther" placeholder="Specify other reason">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3. Have you participated in any program (workshop, seminars, meetings etc.) over the last 3 years that is related to water use efficiency in agriculture sector?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="participatedProgram" value="yes"> Yes</label>
+                    <label><input type="radio" name="participatedProgram" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="participatedProgramYes" class="conditional-section">
+                <div class="form-group">
+                    <label>4. If yes, please state the type of organization conducting the program:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="programOrganization" value="federal_gov"> Federal Government organization</label>
+                        <label><input type="checkbox" name="programOrganization" value="ingos"> INGOs</label>
+                        <label><input type="checkbox" name="programOrganization" value="universities"> Agricultural universities</label>
+                        <label><input type="checkbox" name="programOrganization" value="emirate_gov"> Emirate Government</label>
+                        <label><input type="checkbox" name="programOrganization" value="business"> Business organization</label>
+                        <label><input type="checkbox" name="programOrganization" value="other"> Others (specify)</label>
+                    </div>
+                    <input type="text" id="programOrganizationOther" name="programOrganizationOther" placeholder="Specify other organization">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>5. Has anyone from the government ever consulted you to discuss about increasing water use efficiency in agriculture?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="governmentConsulted" value="yes"> Yes</label>
+                    <label><input type="radio" name="governmentConsulted" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="governmentConsultedYes" class="conditional-section">
+                <div class="form-group">
+                    <label>6. If yes, please state if that was fruitful</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="consultationFruitful" value="yes"> Yes</label>
+                        <label><input type="radio" name="consultationFruitful" value="no"> No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>7. Have you ever taken a training on water resource management in agriculture?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="waterTraining" value="yes"> Yes</label>
+                    <label><input type="radio" name="waterTraining" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="waterTrainingYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="trainingTimes">8. If yes, how many times (in number):</label>
+                    <input type="number" id="trainingTimes" name="trainingTimes" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>9. Do you know about the desalination plants established or funded by the government?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="knowDesalination" value="yes"> Yes</label>
+                    <label><input type="radio" name="knowDesalination" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="knowDesalinationYes" class="conditional-section">
+                <div class="form-group">
+                    <label>10. If yes, please state whether you have used that facility:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="usedDesalination" value="yes"> Yes</label>
+                        <label><input type="radio" name="usedDesalination" value="no"> No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="suggestions">11. Finally, if you have any suggestions for improved used of water in agriculture in the UAE?</label>
+                <textarea id="suggestions" name="suggestions" rows="4"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="returnButton" class="return-button">
+                    <i class="fas fa-arrow-left"></i> Return to Section F
+                </button>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Complete Survey
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Gscript.js"></script>
+</body>
+</html>

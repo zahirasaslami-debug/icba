@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Survey Database</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Astyle.css">
+    <style>
+        .container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            color: #2a7a42;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .home-button {
+            display: inline-block;
+            background-color: #4a6fa5;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .home-button:hover {
+            background-color: #3a5a80;
+            transform: translateY(-2px);
+        }
+        
+        .download-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #2a7a42;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+        
+        .table-container {
+            max-height: 70vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+        
+        .message {
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        @media (max-width: 1200px) {
+            .container {
+                padding: 15px;
+            }
+            th, td {
+                padding: 10px 12px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            th, td {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-database"></i> Survey Database</h2>
+        
+        <div id="messageContainer"></div>
+        
+        <div class="action-buttons">
+            <a href="index.html" class="home-button">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <button onclick="downloadSurveyData()" class="download-button">
+                <i class="fas fa-file-excel"></i> Download All Data
+            </button>
+        </div>
+        
+        <div class="table-container">
+            <table id="surveyTable">
+                <thead>
+                    <tr>
+                        <th>Farm ID</th>
+                        <th>Enumerator</th>
+                        <th>Date</th>
+                        <th>Emirate</th>
+                        <th>Region</th>
+                        <th>Farm Name</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Format date for display
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            
+            try {
+                // Handle different date formats
+                let date;
+                if (dateString.includes('-')) {
+                    // Assuming YYYY-MM-DD format
+                    date = new Date(dateString);
+                } else {
+                    // Try parsing as timestamp
+                    date = new Date(parseInt(dateString));
+                }
+                
+                if (isNaN(date.getTime())) {
+                    return dateString; // Return original if still invalid
+                }
+                
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+        
+        // Format text to be more readable (capitalize first letters)
+        function formatText(text) {
+            if (!text || text === 'N/A') return 'N/A';
+            
+            // Convert snake_case to space separated and capitalize each word
+            return text
+                .replace(/_/g, ' ')
+                .replace(/\b\w/g, c => c.toUpperCase());
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.innerHTML = `
+                <div class="message ${type}-message">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    ${message}
+                </div>
+            `;
+            messageContainer.style.display = 'block';
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageContainer.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Download survey data
+        async function downloadSurveyData() {
+            try {
+                const button = document.querySelector('.download-button');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+                button.disabled = true;
+                
+                const response = await fetch('/api/download-survey-data');
+                if (response.ok) {
+                    // Create a blob from the response
+                    const blob = await response.blob();
+                    
+                    // Create a download link
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    
+                    // Get filename from content-disposition header or use default
+                    const contentDisposition = response.headers.get('content-disposition');
+                    let filename = 'survey_data.xlsx';
+                    
+                    if (contentDisposition) {
+                        const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
+                        if (filenameMatch.length === 2) {
+                            filename = filenameMatch[1];
+                        }
+                    }
+                    
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    
+                    // Clean up
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    // Show success message
+                    showMessage('Survey data downloaded successfully!', 'success');
+                } else {
+                    throw new Error('Failed to download survey data');
+                }
+            } catch (error) {
+                console.error('Download error:', error);
+                showMessage('Error downloading survey data. Please try again.', 'error');
+            } finally {
+                const button = document.querySelector('.download-button');
+                button.innerHTML = '<i class="fas fa-file-excel"></i> Download All Data';
+                button.disabled = false;
+            }
+        }
+
+        // Load all surveys
+        async function loadData() {
+            try {
+                const response = await fetch('/api/surveys');
+                const data = await response.json();
+                const tbody = document.querySelector('#surveyTable tbody');
+                tbody.innerHTML = '';
+                
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="no-data">
+                                No survey data available. <a href="index.html">Start a new survey</a>.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                data.forEach(survey => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${survey.farmId || 'N/A'}</td>
+                        <td>${survey.enumerator || 'N/A'}</td>
+                        <td>${formatDate(survey.date)}</td>
+                        <td>${formatText(survey.emirate)}</td>
+                        <td>${formatText(survey.region)}</td>
+                        <td>${survey.farmName || 'N/A'}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                const tbody = document.querySelector('#surveyTable tbody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="no-data" style="color: #dc3545;">
+                            Error loading data: ${error.message}
+                        </td>
+                    </tr>
+                `;
+                console.error("Error loading data:", error);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>

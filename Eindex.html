@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section E: Water Management and Infrastructure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Estyle.css">
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-water"></i> Section E: Water Management and Infrastructure</h2>
+        <a href="index.html" class="button home-button">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <form id="sectionE-form">
+            <div class="form-group">
+                <label for="waterTankSize">1. What is the size of the water tank in the farm (cubic feet)?</label>
+                <input type="number" id="waterTankSize" name="waterTankSize" min="0" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="waterUsagePerDay">2. How much water do you use per day on the farm (in litres)?</label>
+                <input type="number" id="waterUsagePerDay" name="waterUsagePerDay" min="0" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label>3. Have you installed water metering systems on your farm?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="waterMetering" value="yes"> Yes</label>
+                    <label><input type="radio" name="waterMetering" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="waterMeteringYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="irrigationFrequency">4. How often and average quantity you supply irrigation?</label>
+                    <textarea id="irrigationFrequency" name="irrigationFrequency" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div id="waterMeteringNo" class="conditional-section">
+                <div class="form-group">
+                    <label>5. If no, please state the reasons:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="noMeterReasons" value="water_available"> Water is easily available</label>
+                        <label><input type="checkbox" name="noMeterReasons" value="no_need"> No need to save water</label>
+                        <label><input type="checkbox" name="noMeterReasons" value="system_unavailable"> The system is not available</label>
+                        <label><input type="checkbox" name="noMeterReasons" value="costly"> It is very costly to install</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>6. Have you installed controller/timer to manage/control irrigation?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="irrigationController" value="yes"> Yes</label>
+                    <label><input type="radio" name="irrigationController" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="irrigationControllerYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="pumpCapacity">7. Please specify the capacity of water pumps</label>
+                    <input type="text" id="pumpCapacity" name="pumpCapacity">
+                </div>
+
+                <div class="form-group">
+                    <label>8. Please specify the energy used for its operation:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="pumpEnergy" value="petrol"> Petrol</label>
+                        <label><input type="checkbox" name="pumpEnergy" value="diesel"> Diesel</label>
+                        <label><input type="checkbox" name="pumpEnergy" value="solar"> Solar</label>
+                        <label><input type="checkbox" name="pumpEnergy" value="electricity"> Electricity</label>
+                        <label><input type="checkbox" name="pumpEnergy" value="biogas"> Biogas</label>
+                        <label><input type="checkbox" name="pumpEnergy" value="other"> Others (specify)</label>
+                    </div>
+                    <input type="text" id="pumpEnergyOther" name="pumpEnergyOther" placeholder="Specify other energy source">
+                </div>
+
+                <div class="form-group">
+                    <label for="controllerUsageFrequency">9. How many times do you use it in a day?</label>
+                    <input type="number" id="controllerUsageFrequency" name="controllerUsageFrequency" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="controllerUsageDuration">10. How long do you use it on the farm? (hours)</label>
+                    <input type="number" id="controllerUsageDuration" name="controllerUsageDuration" min="0" step="0.1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>11. If you have not installed a water meter system in your farm, are you interested in installing it?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="interestedInMeter" value="yes"> Yes</label>
+                    <label><input type="radio" name="interestedInMeter" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="interestedInMeterYes" class="conditional-section">
+                <div class="form-group">
+                    <label>12. If yes, please state the reasons:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="meterInterestReasons" value="water_costly"> Water is costly now</label>
+                        <label><input type="checkbox" name="meterInterestReasons" value="water_saving"> Water saving is crucial</label>
+                        <label><input type="checkbox" name="meterInterestReasons" value="government_regulation"> Government regulation</label>
+                        <label><input type="checkbox" name="meterInterestReasons" value="government_support"> Government support</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>13. Have you installed the reverse osmosis (RO) water desalination system on your farm?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="roSystem" value="yes"> Yes</label>
+                    <label><input type="radio" name="roSystem" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="roSystemYes" class="conditional-section">
+                <div class="form-group">
+                    <label for="roCapacity">14. Please specify the capacity of the system in terms of water volume (in litres)</label>
+                    <input type="number" id="roCapacity" name="roCapacity" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label>15. Please specify the energy used for its operation:</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="roEnergy" value="petrol"> Petrol</label>
+                        <label><input type="checkbox" name="roEnergy" value="diesel"> Diesel</label>
+                        <label><input type="checkbox" name="roEnergy" value="solar"> Solar</label>
+                        <label><input type="checkbox" name="roEnergy" value="electricity"> Electricity</label>
+                        <label><input type="checkbox" name="roEnergy" value="biogas"> Biogas</label>
+                        <label><input type="checkbox" name="roEnergy" value="other"> Others (specify)</label>
+                    </div>
+                    <input type="text" id="roEnergyOther" name="roEnergyOther" placeholder="Specify other energy source">
+                </div>
+
+                <div class="form-group">
+                    <label for="energyConsumption">16. Please inform how much energy do you consume? (units)</label>
+                    <input type="number" id="energyConsumption" name="energyConsumption" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="energyCost">17. How much do you pay for the energy in a year (in Dirham)?</label>
+                    <input type="number" id="energyCost" name="energyCost" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>18. Do you purchase water to produce agricultural products on your farm?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="purchaseWater" value="yes"> Yes</label>
+                    <label><input type="radio" name="purchaseWater" value="no"> No</label>
+                </div>
+            </div>
+
+            <div id="purchaseWaterYes" class="conditional-section">
+                <div class="form-group">
+                    <label>19. If yes, please state the prices per unit:</label>
+                    
+                    <div class="water-pricing-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Source of water</th>
+                                    <th>Price per cubic meter (AED/m3)</th>
+                                    <th colspan="4">Service provider</th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th>Individual</th>
+                                    <th>Business firm</th>
+                                    <th>Government</th>
+                                    <th>Others (specify...)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Groundwater (from the well)</td>
+                                    <td><input type="number" name="groundwaterPrice" min="0" step="0.01"></td>
+                                    <td><input type="checkbox" name="groundwaterProvider" value="individual"></td>
+                                    <td><input type="checkbox" name="groundwaterProvider" value="business"></td>
+                                    <td><input type="checkbox" name="groundwaterProvider" value="government"></td>
+                                    <td><input type="text" name="groundwaterProviderOther" placeholder="Specify"></td>
+                                </tr>
+                                <tr>
+                                    <td>Desalinated water (own source)</td>
+                                    <td><input type="number" name="desalinatedOwnPrice" min="0" step="0.01"></td>
+                                    <td><input type="checkbox" name="desalinatedOwnProvider" value="individual"></td>
+                                    <td><input type="checkbox" name="desalinatedOwnProvider" value="business"></td>
+                                    <td><input type="checkbox" name="desalinatedOwnProvider" value="government"></td>
+                                    <td><input type="text" name="desalinatedOwnProviderOther" placeholder="Specify"></td>
+                                </tr>
+                                <tr>
+                                    <td>Desalinated water (municipality)</td>
+                                    <td><input type="number" name="desalinatedMunicipalityPrice" min="0" step="0.01"></td>
+                                    <td><input type="checkbox" name="desalinatedMunicipalityProvider" value="individual"></td>
+                                    <td><input type="checkbox" name="desalinatedMunicipalityProvider" value="business"></td>
+                                    <td><input type="checkbox" name="desalinatedMunicipalityProvider" value="government"></td>
+                                    <td><input type="text" name="desalinatedMunicipalityProviderOther" placeholder="Specify"></td>
+                                </tr>
+                                <tr>
+                                    <td>Treated wastewater</td>
+                                    <td><input type="number" name="wastewaterPrice" min="0" step="0.01"></td>
+                                    <td><input type="checkbox" name="wastewaterProvider" value="individual"></td>
+                                    <td><input type="checkbox" name="wastewaterProvider" value="business"></td>
+                                    <td><input type="checkbox" name="wastewaterProvider" value="government"></td>
+                                    <td><input type="text" name="wastewaterProviderOther" placeholder="Specify"></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="text" name="otherWaterSource" placeholder="Specify other source">
+                                    </td>
+                                    <td><input type="number" name="otherWaterPrice" min="0" step="0.01"></td>
+                                    <td><input type="checkbox" name="otherWaterProvider" value="individual"></td>
+                                    <td><input type="checkbox" name="otherWaterProvider" value="business"></td>
+                                    <td><input type="checkbox" name="otherWaterProvider" value="government"></td>
+                                    <td><input type="text" name="otherWaterProviderOther" placeholder="Specify"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" id="returnButton" class="return-button">
+                    <i class="fas fa-arrow-left"></i> Return to Section D
+                </button>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-save"></i> Save & Continue
+                </button>
+            </div>
+        </form>
+
+        <div id="confirmationMsg"></div>
+    </div>
+
+    <script src="Escript.js"></script>
+</body>
+</html>
